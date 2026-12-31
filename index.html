@@ -132,7 +132,6 @@ open.addEventListener('click',()=>{
   open.disabled=true;
   letter.scrollIntoView({behavior:'smooth',block:'start'});
   sparkles(35);
-  musicToggle.classList.add('visible');
   startMusic();
 });
 
@@ -141,14 +140,15 @@ async function startMusic(){
   music.volume=0;
   try{
     await music.play();
+    musicToggle.classList.add('visible');
     musicLabel.textContent='إيقاف الموسيقى';
     musicIcon.textContent='Ⅱ';
     musicToggle.setAttribute('aria-label','إيقاف الموسيقى');
     let volume=0;
     fadeTimer=setInterval(()=>{
-      volume=Math.min(volume+0.01,0.15);
+      volume=Math.min(volume+0.005,0.08);
       music.volume=volume;
-      if(volume>=0.15){
+      if(volume>=0.08){
         clearInterval(fadeTimer);
         fadeTimer=null;
       }
