@@ -39,11 +39,26 @@ h1{font-family:Amiri,serif;font-size:clamp(62px,17vw,105px);line-height:1.05;mar
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes riseSpark{0%{opacity:0;transform:translateY(10px) scale(.7)}20%{opacity:.8}100%{opacity:0;transform:translateY(-150px) scale(1.4)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Music control: a small, unobtrusive control matching the existing palette */
+.music-control{position:fixed;z-index:5;bottom:16px;left:16px;display:none;align-items:center;gap:8px;padding:9px 15px;border:1px solid #f7d6e155;border-radius:999px;background:rgba(35,22,39,.82);backdrop-filter:blur(12px);color:#f9e6ed;font:600 12px Cairo;box-shadow:0 8px 24px #08061155;cursor:pointer}
+.music-control.visible{display:flex}
+.music-control:active{transform:scale(.97)}
+.music-control .music-icon{font-size:15px;color:#f3c6d6}
 </style>
 </head>
-<body><div class="aurora a"></div><div class="aurora b"></div>
+<body>
+<div class="aurora a"></div><div class="aurora b"></div>
+
+<audio id="backgroundMusic" src="ocean-eyes.mp3" preload="none" loop></audio>
+<button class="music-control" id="musicToggle" type="button" aria-label="تشغيل الموسيقى">
+  <span class="music-icon" id="musicIcon">♫</span>
+  <span id="musicLabel">تشغيل الموسيقى</span>
+</button>
+
 <main>
 <div class="topline">A LITTLE SURPRISE FOR SOMEONE SPECIAL</div>
+
 <section class="hero">
 <div class="crown">✧ ♛ ✧</div>
 <h1>Nihed</h1>
@@ -52,6 +67,7 @@ h1{font-family:Amiri,serif;font-size:clamp(62px,17vw,105px);line-height:1.05;mar
 <div class="rule"></div>
 <div class="intro">هناك هدايا لا تُقاس بثمنها،<br>بل بالكلمات التي وُضعت داخلها.</div>
 </section>
+
 <section class="panel glass" id="question">
 <div style="font-size:30px;margin-bottom:7px">✦</div>
 <h2>لحظة صغيرة يا نهاد…</h2>
@@ -65,6 +81,7 @@ h1{font-family:Amiri,serif;font-size:clamp(62px,17vw,105px);line-height:1.05;mar
 <button class="btn open" id="open">افتحي رسالتكِ ✨</button>
 </div></div>
 </section>
+
 <article class="letter glass" id="letter">
 <div class="letter-head">✦ A LETTER, JUST FOR YOU ✦</div>
 <div class="message">
@@ -83,11 +100,97 @@ h1{font-family:Amiri,serif;font-size:clamp(62px,17vw,105px);line-height:1.05;mar
 </div>
 <div class="signature">Yours, with love.</div>
 </article>
+
 <footer class="footer">A NEW CHAPTER · 2027 · WITH LOVE</footer>
 </main>
+
 <script>
-const yes=document.getElementById('yes'),choice=document.getElementById('choice'),privateNote=document.querySelector('.private'),open=document.getElementById('open'),letter=document.getElementById('letter');
-yes.addEventListener('click',()=>{yes.disabled=true;yes.textContent='أكيد… هذي ليكِ يا نهاد 🤍';choice.classList.add('show');privateNote.classList.add('show');open.classList.add('show');sparkles(22);});
-open.addEventListener('click',()=>{letter.classList.add('show');open.textContent='رسالتكِ مفتوحة 🤍';open.disabled=true;letter.scrollIntoView({behavior:'smooth',block:'start'});sparkles(35);});
-function sparkles(n){for(let i=0;i<n;i++){let s=document.createElement('span');s.className='spark';s.textContent=['✧','♡','✦'][i%3];s.style.left=Math.random()*100+'vw';s.style.top=(48+Math.random()*40)+'vh';s.style.animationDelay=Math.random()*.8+'s';s.style.fontSize=(12+Math.random()*16)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
-</script></body></html>
+const yes=document.getElementById('yes'),
+choice=document.getElementById('choice'),
+privateNote=document.querySelector('.private'),
+open=document.getElementById('open'),
+letter=document.getElementById('letter');
+
+const music=document.getElementById('backgroundMusic');
+const musicToggle=document.getElementById('musicToggle');
+const musicLabel=document.getElementById('musicLabel');
+const musicIcon=document.getElementById('musicIcon');
+let fadeTimer=null;
+
+yes.addEventListener('click',()=>{
+  yes.disabled=true;
+  yes.textContent='أكيد… هذي ليكِ يا نهاد 🤍';
+  choice.classList.add('show');
+  privateNote.classList.add('show');
+  open.classList.add('show');
+  sparkles(22);
+});
+
+open.addEventListener('click',()=>{
+  letter.classList.add('show');
+  open.textContent='رسالتكِ مفتوحة 🤍';
+  open.disabled=true;
+  letter.scrollIntoView({behavior:'smooth',block:'start'});
+  sparkles(35);
+  musicToggle.classList.add('visible');
+  startMusic();
+});
+
+async function startMusic(){
+  if(fadeTimer) clearInterval(fadeTimer);
+  music.volume=0;
+  try{
+    await music.play();
+    musicLabel.textContent='إيقاف الموسيقى';
+    musicIcon.textContent='Ⅱ';
+    musicToggle.setAttribute('aria-label','إيقاف الموسيقى');
+    let volume=0;
+    fadeTimer=setInterval(()=>{
+      volume=Math.min(volume+0.01,0.15);
+      music.volume=volume;
+      if(volume>=0.15){
+        clearInterval(fadeTimer);
+        fadeTimer=null;
+      }
+    },120);
+  }catch(error){
+    musicLabel.textContent='تشغيل الموسيقى';
+    musicIcon.textContent='♫';
+  }
+}
+
+function pauseMusic(){
+  if(fadeTimer){
+    clearInterval(fadeTimer);
+    fadeTimer=null;
+  }
+  music.pause();
+  musicLabel.textContent='تشغيل الموسيقى';
+  musicIcon.textContent='♫';
+  musicToggle.setAttribute('aria-label','تشغيل الموسيقى');
+}
+
+musicToggle.addEventListener('click',()=>{
+  if(music.paused){
+    startMusic();
+  }else{
+    pauseMusic();
+  }
+});
+
+function sparkles(n){
+  for(let i=0;i<n;i++){
+    let s=document.createElement('span');
+    s.className='spark';
+    s.textContent=['✧','♡','✦'][i%3];
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=(48+Math.random()*40)+'vh';
+    s.style.animationDelay=Math.random()*.8+'s';
+    s.style.fontSize=(12+Math.random()*16)+'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),5000);
+  }
+}
+</script>
+</body>
+</html>
