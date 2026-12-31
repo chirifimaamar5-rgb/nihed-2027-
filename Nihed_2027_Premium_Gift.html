@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170f20">
+<title>Nihed • 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--pink:#f5b8ca;--gold:#e9d2a5;--cream:#fff8f2;--muted:#d8c4d0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100svh;color:var(--cream);font-family:Cairo,system-ui,sans-serif;background:radial-gradient(ellipse at 50% -10%,#75465f 0,#39243e 42%,#17111f 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.19;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:34px 34px}
+.aurora{position:fixed;width:270px;height:270px;border-radius:50%;filter:blur(85px);opacity:.25;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}.a{background:#f28fb0;top:10%;left:-130px}.b{background:#b49bdc;right:-140px;bottom:5%;animation-delay:-5s}
+main{position:relative;z-index:1;width:min(680px,92%);margin:auto;padding:25px 0 48px}
+.topline{text-align:center;color:var(--gold);font-size:10px;letter-spacing:4px;direction:ltr;margin:9px 0 26px}
+.hero{text-align:center;min-height:calc(100svh - 95px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 5px 50px}
+.crown{font-size:24px;color:var(--gold);animation:float 3s ease-in-out infinite}
+h1{font-family:Amiri,serif;font-size:clamp(62px,17vw,105px);line-height:1.05;margin:15px 0 8px;font-weight:700;background:linear-gradient(120deg,#fff4e7,#f5b5cb 48%,#f3dfb2);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 35px #eaa2c322}
+.year{font-family:Georgia,serif;font-size:clamp(39px,10vw,58px);letter-spacing:9px;color:#f1d9b2;text-shadow:0 0 30px #e7b7c855;direction:ltr}
+.tagline{font-family:Amiri,serif;font-size:22px;color:#f0dce5;margin-top:13px}
+.rule{height:1px;width:100px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:23px auto}
+.intro{color:var(--muted);font-size:13px;line-height:2}
+.glass{border:1px solid #ffffff25;background:linear-gradient(145deg,#fffaf71a,#ffffff08);box-shadow:0 22px 65px #08061155;backdrop-filter:blur(15px);border-radius:26px}
+.panel{padding:25px 20px;text-align:center;margin:0 auto 22px}
+.panel h2{font-family:Amiri,serif;font-size:30px;color:#f7d6e1;margin:0 0 10px}
+.panel p{color:var(--muted);font-size:13px;line-height:1.9;margin:0 0 20px}
+.btn{border:1px solid #f7d6e1a8;background:linear-gradient(135deg,#f8d4df,#d98da9);color:#43263b;border-radius:999px;padding:13px 25px;font:700 14px Cairo;box-shadow:0 8px 25px #d88eaa35;cursor:pointer;transition:transform .25s,filter .25s;min-width:145px}
+.btn:active{transform:scale(.97)}.btn:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.choice{display:none}.choice.show{display:block;animation:rise .65s ease both}
+.private{display:none;margin-top:20px}.private.show{display:block;animation:rise .7s ease both}
+.open{display:none;margin-top:18px}.open.show{display:inline-block}
+.letter{display:none;margin:22px auto 0;padding:clamp(20px,5vw,38px)}.letter.show{display:block;animation:rise .8s ease both}
+.letter-head{text-align:center;color:var(--gold);letter-spacing:3px;font-size:10px;direction:ltr;margin-bottom:22px}
+.message{font-family:Amiri,serif;font-size:clamp(19px,4.6vw,23px);line-height:2.05;white-space:pre-line;color:#fff8f5}
+.message p{margin:0 0 16px}.signature{direction:ltr;text-align:left;color:#f4c2d2;font:italic 18px Georgia;margin-top:25px}
+.footer{text-align:center;color:#cbb7c6;font-size:10px;letter-spacing:3px;direction:ltr;margin-top:36px}
+.spark{position:fixed;pointer-events:none;z-index:0;animation:riseSpark 4s ease-out forwards;color:#f6cfdf}
+@keyframes drift{to{transform:translate(70px,-45px) scale(1.2)}}@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes riseSpark{0%{opacity:0;transform:translateY(10px) scale(.7)}20%{opacity:.8}100%{opacity:0;transform:translateY(-150px) scale(1.4)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div class="aurora a"></div><div class="aurora b"></div>
+<main>
+<div class="topline">A LITTLE SURPRISE FOR SOMEONE SPECIAL</div>
+<section class="hero">
+<div class="crown">✧ ♛ ✧</div>
+<h1>Nihed</h1>
+<div class="year">2027</div>
+<div class="tagline">عام جديد… وحكاية نتمنّاها تكون أجمل 🤍</div>
+<div class="rule"></div>
+<div class="intro">هناك هدايا لا تُقاس بثمنها،<br>بل بالكلمات التي وُضعت داخلها.</div>
+</section>
+<section class="panel glass" id="question">
+<div style="font-size:30px;margin-bottom:7px">✦</div>
+<h2>لحظة صغيرة يا نهاد…</h2>
+<p>قبل ما تفتحي هديتك، عندي سؤال صغير ليك.</p>
+<button class="btn" id="yes">أنتِ نهاد؟ · نعم 🤍</button>
+<div class="choice" id="choice">
+<div class="private">
+<div style="font-size:35px;margin:15px 0 4px">💌</div>
+<h2 style="font-size:27px">هذه الرسالة خاصة بيكِ… أنتِ فقط</h2>
+<p>كتبتها ليك من القلب، وخبيت فيها كلام حبيت توصلك مع بداية 2027.</p>
+<button class="btn open" id="open">افتحي رسالتكِ ✨</button>
+</div></div>
+</section>
+<article class="letter glass" id="letter">
+<div class="letter-head">✦ A LETTER, JUST FOR YOU ✦</div>
+<div class="message">
+<p>إلى Nidoo… ❤️</p>
+<p>ما عرفتش من وين نبدا، بصح حبيت مع بداية 2027 نقولك شوية حوايج راهم في قلبي من مدة…</p>
+<p>تعرفي؟ في فيفري نكملو عامين من نهار عرفتك، عامين دازو فيهم بزاف لحظات، ضحك، ذكريات وحتى أيام ما كانوش ساهلين… بصح تبقاي نتي إنسانة عندها بلاصة خاصة في قلبي.</p>
+<p>ما نقدرش ننسى أول خرجة لينا مع بعض في الشتاء، يمكن بالنسبة للناس مجرد خرجة عادية، بصح بالنسبة ليا راهي ذكرى عندها قيمة كبيرة، وكل ما نتفكرها نرجع نتفكر بداياتنا والحوايج الزينة اللي كانت بيناتنا.</p>
+<p>نحب حنانتك، ضحكتك اللي عندها طعم خاص، شعرك اللي ديما يعجبني، وشخصيتك بكل تفاصيلها… نحبك كيما نتي، ماشي غير على الحوايج الزينة اللي فيك، بل على التفاصيل الصغيرة اللي تخليك نتي وما تشبهي حتى واحد.</p>
+<p>وبالمقابل، حبيت نعتذرلك… نعتذر على كل غلطة درتها في حقك، على كل كلمة ولا تصرف خلاك تزعفي مني، وعلى كل مرة حسستك فيها بحاجة ما تستاهليهاش. نعرف بلي كلمة سمحيلي وحدها ما تمحيش كلش، بصح حابك تعرفي بلي راني واعي بالأخطاء تاعي، وما نحبش نعاود نكون سبب في زعافك.</p>
+<p>نوعدك نحاول نتبدل للأفضل، ماشي غير بالهدرة والوعود، بل بالأفعال، بالصبر، بالتفاهم وبأني نسمعلك ونفهمك أكثر.</p>
+<p>Nidoo، نشتاق لذاك الوقت اللي كنا فيه قريبين من بعضانا، ونحب نرجعو كيما كنا، بصح هاذ المرة نكونو أحسن، نفهمو بعضانا أكثر، نتعاونو ونوقفو مع بعض في الصعيب قبل المليح.</p>
+<p>وعندي أمنية خاصة بيك في هاذ العام: نحب نشوفك ناجحة في BAC 2027، نشوف الفرحة في عينيك والابتسامة في وجهك نهار تعرفي نتيجتك، ونشوفك تحققي المعدل اللي يرفع راسك ويفرح قلبك. نحب نقراو ونتعاونو ونشجعو بعضانا حتى توصلي للحلم تاعك.</p>
+<p>ما نحبش غير عام جديد يتبدل فيه التاريخ، نحب عام جديد نصلحو فيه الحوايج اللي تكسرو، ونصنعو فيه ذكريات أجمل من اللي فاتت.</p>
+<p>عام سعيد يا Nidoo، وإن شاء الله تكون 2027 سنة نجاحك وفرحتك، وسنة نكونو فيها أحسن من أي وقت فات.🤍</p>
+<p>وما تنسايش حاجة… عندك إنسان هنا يؤمن بيك ويتمنى يشوفك ديما ناجحة وفرحانة. ❤️</p>
+</div>
+<div class="signature">Yours, with love.</div>
+</article>
+<footer class="footer">A NEW CHAPTER · 2027 · WITH LOVE</footer>
+</main>
+<script>
+const yes=document.getElementById('yes'),choice=document.getElementById('choice'),privateNote=document.querySelector('.private'),open=document.getElementById('open'),letter=document.getElementById('letter');
+yes.addEventListener('click',()=>{yes.disabled=true;yes.textContent='أكيد… هذي ليكِ يا نهاد 🤍';choice.classList.add('show');privateNote.classList.add('show');open.classList.add('show');sparkles(22);});
+open.addEventListener('click',()=>{letter.classList.add('show');open.textContent='رسالتكِ مفتوحة 🤍';open.disabled=true;letter.scrollIntoView({behavior:'smooth',block:'start'});sparkles(35);});
+function sparkles(n){for(let i=0;i<n;i++){let s=document.createElement('span');s.className='spark';s.textContent=['✧','♡','✦'][i%3];s.style.left=Math.random()*100+'vw';s.style.top=(48+Math.random()*40)+'vh';s.style.animationDelay=Math.random()*.8+'s';s.style.fontSize=(12+Math.random()*16)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
+</script></body></html>
